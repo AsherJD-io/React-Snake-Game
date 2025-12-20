@@ -1,22 +1,13 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React from 'react';
+import SnakeGame from './SnakeGame.jsx';
 
-const GRID_SIZE = 20;
-const CELL_SIZE = 20;
-const INITIAL_SNAKE = [[10, 10]];
-const INITIAL_DIRECTION = { x: 1, y: 0 };
-const INITIAL_FOOD = { pos: [15, 15], type: 'normal' };
-const BASE_SPEED = 150;
-const SPEED_INCREMENT = 5;
-
-const FOOD_TYPES = {
-  normal: { color: '#ef4444', glow: '#dc2626', points: 10, effect: 'speed' },
-  bonus: { color: '#fbbf24', glow: '#f59e0b', points: 30, effect: 'none' },
-  slow: { color: '#3b82f6', glow: '#2563eb', points: 5, effect: 'slow' },
-  speedup: { color: '#10b981', glow: '#059669', points: 10, effect: 'speedup' }
-};
-
-export default function SnakeGame() {
-  const [snake, setSnake] = useState(INITIAL_SNAKE);
+export default function App() {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-900">
+      <SnakeGame />
+    </div>
+  );
+}
   const [direction, setDirection] = useState(INITIAL_DIRECTION);
   const [food, setFood] = useState(INITIAL_FOOD);
   const [gameOver, setGameOver] = useState(false);
