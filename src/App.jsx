@@ -25,6 +25,7 @@ export default function SnakeGame() {
 
   const [gameOver, setGameOver] = useState(false);
   const [mode, setMode] = useState("wall"); // 'wall' | 'pass'
+  const [score, setScore] = useState(0);
 
   function randomFood(snake) {
     let food;
@@ -126,6 +127,7 @@ export default function SnakeGame() {
 
     if (newHead.x === foodRef.current.x && newHead.y === foodRef.current.y) {
       foodRef.current = randomFood(snake);
+      setScore(s => s + 10);
       stepMsRef.current = Math.max(
         MIN_STEP_MS,
         stepMsRef.current - SPEED_INCREMENT
@@ -191,12 +193,15 @@ export default function SnakeGame() {
     directionRef.current = INITIAL_DIRECTION;
     lastStepRef.current = 0;
     stepMsRef.current = BASE_STEP_MS;
+    setScore(0);
     setGameOver(false);
   }
 
   return (
     <div className="flex flex-col items-center gap-4 p-6">
       <h1 className="text-3xl font-extrabold text-green-500">🐍 Snake Game</h1>
+
+      <p className="text-2xl font-bold text-yellow-400">Score: {score}</p>
 
       <div className="flex gap-2">
         <button
