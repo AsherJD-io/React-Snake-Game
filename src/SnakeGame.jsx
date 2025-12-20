@@ -195,7 +195,21 @@ export default function SnakeGame() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-900 p-4">
-      <style>{`\n        @keyframes slow-pulse {\n          0%, 100% { \n            transform: scale(1);\n            filter: drop-shadow(0 0 8px currentColor);\n          }\n          50% { \n            transform: scale(1.15);\n            filter: drop-shadow(0 0 15px currentColor);\n          }\n        }\n        .food-glow {\n          animation: slow-pulse 2s ease-in-out infinite;\n        }\n      `}</style>
+      <style>{`
+        @keyframes slow-pulse {
+          0%, 100% { 
+            transform: scale(1);
+            filter: drop-shadow(0 0 8px currentColor);
+          }
+          50% { 
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 15px currentColor);
+          }
+        }
+        .food-glow {
+          animation: slow-pulse 2s ease-in-out infinite;
+        }
+      `}</style>
       
       <div className="mb-4 text-center">
         <h1 className="text-4xl font-bold text-green-400 mb-2">Snake Game</h1>
@@ -230,10 +244,11 @@ export default function SnakeGame() {
           border: '4px solid rgb(34, 197, 94)',
           boxSizing: 'content-box',
           backgroundImage: `
-            linear-gradient(rgba(75, 85, 99, 0.3) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(75, 85, 99, 0.3) 1px, transparent 1px)
+            linear-gradient(rgba(75, 85, 99, 0.5) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(75, 85, 99, 0.5) 1px, transparent 1px)
           `,
-          backgroundSize: `${CELL_SIZE}px ${CELL_SIZE}px`
+          backgroundSize: `${CELL_SIZE}px ${CELL_SIZE}px`,
+          backgroundPosition: '0 0'
         }}
       >
         {snake
